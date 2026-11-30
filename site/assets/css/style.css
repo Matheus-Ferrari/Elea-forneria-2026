@@ -1033,8 +1033,14 @@ p { margin: 0 0 1em; }
 .secao--noite .info-bloco { border-color: rgba(234, 223, 207, .2); }
 .secao--noite .info-bloco h3 { color: var(--bege); }
 .secao--noite .info-bloco svg { color: var(--salvia); }
-@media (max-width: 820px) {
+@media (min-width: 601px) and (max-width: 820px) {
   .secao--noite { min-height: 0; background-image: linear-gradient(rgba(74, 52, 35, .2), rgba(74, 52, 35, .2)), linear-gradient(rgba(10, 7, 5, .7), rgba(10, 7, 5, .7)), url("../img/ambiente/jantar-terraco.webp"); background-position: 72% center; }
+}
+@media (max-width: 600px) {
+  /* celular: foto vertical (jantar-terraco-celular.webp) presa embaixo, na largura toda; o texto fica sobre o céu e as árvores
+     escuras do topo, e o restaurante iluminado aparece logo abaixo (o padding-bottom abre esse espaço) */
+  .secao--noite { display: block; min-height: 0; padding-bottom: 112vw;
+    background: linear-gradient(rgba(74, 52, 35, .2), rgba(74, 52, 35, .2)), linear-gradient(#0b0806 0%, rgba(11, 8, 6, .9) 38%, rgba(11, 8, 6, .35) 62%, rgba(11, 8, 6, 0) 74%), #0b0806 url("../img/ambiente/jantar-terraco-celular.webp") center bottom / 100% auto no-repeat; }
 }
 .visite__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 /* foto no tamanho natural dela (960×1200): até 400px de largura, sem ampliar */
