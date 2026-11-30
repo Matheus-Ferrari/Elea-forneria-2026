@@ -19,6 +19,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, watch } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -82,6 +83,21 @@ const relativos = (html) => html
   .replace(/(href|src|srcset|poster|action)="\/(?!\/)/g, '$1="') // "/assets/x" -> "assets/x" (srcset: uma URL só)
   .replace(/url\((['"]?)\/(?!\/)/g, "url($1");                // style="--foto: url('/assets/...')"
 
+// Anti-cache: "assets/css/style.css" vira "assets/css/style.css?v=<hash do conteúdo>". Mudou o arquivo, muda o endereço,
+// e o celular baixa o novo ao recarregar (o GitHub Pages manda guardar CSS/JS por 10 min). Rode o montador depois de editar CSS/JS.
+// JS que outro módulo importa (ex.: site.js, importado por loja/conta/admin) fica SEM versão: com e sem ?v= o navegador
+// o carregaria duas vezes (menu, carrinho etc. rodando em dobro).
+function versionar(html) {
+  const pasta = join(SAIDA, "assets/js");
+  const importados = new Set(readdirSync(pasta).filter((n) => n.endsWith(".js"))
+    .flatMap((n) => [...readFileSync(join(pasta, n), "utf8").matchAll(/from\s+["']\.\/([\w.-]+\.js)["']/g)].map((m) => m[1])));
+  return html.replace(/(href|src)="(assets\/(?:css|js)\/([\w.-]+\.(?:css|js)))"/g, (todo, attr, cam, nome) => {
+    if (importados.has(nome)) return todo;
+    try { return `${attr}="${cam}?v=${createHash("md5").update(readFileSync(join(SAIDA, cam))).digest("hex").slice(0, 8)}"`; }
+    catch { return todo; }
+  });
+}
+
 function lerPagina(arquivo) {
   const bruto = readFileSync(arquivo, "utf8").replace(/\r\n/g, "\n").replace(/^﻿/, "");
   const m = bruto.match(/^---\n([\s\S]*?)\n---\n/);
@@ -126,7 +142,7 @@ function montar(arquivo) {
     .join("");
   const destino = join(SAIDA, caminho);
   mkdirSync(dirname(destino), { recursive: true });
-  writeFileSync(destino, relativos(atalhos(html)).replace(/\r\n/g, "\n"));
+  writeFileSync(destino, versionar(relativos(atalhos(html))).replace(/\r\n/g, "\n"));
   return caminho;
 }
 
