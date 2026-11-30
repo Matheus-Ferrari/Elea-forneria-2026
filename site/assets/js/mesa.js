@@ -7,6 +7,10 @@ const reais = (p) => "R$ " + p.toLocaleString("pt-BR");
 const valor = (p) => (p.preco == null ? `<span class="selo">${esc(p.selo || "")}</span>` : reais(p.preco));
 const recorte = (src) => src.includes("pratos-recorte/");
 const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+// ícones do botão de som do vídeo: [sem som, com som]
+const alto = '<path d="M11 5 6 9H2v6h4l5 4V5Z"/>';
+const SOM = [`${alto}<path d="m22 9-6 6M16 9l6 6"/>`, `${alto}<path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>`]
+  .map((d) => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 
 const cats = CATEGORIAS.filter((c) => PRATOS.some((p) => p.categoria === c.id));
 const nomeCat = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c.nome]));
@@ -29,7 +33,7 @@ lista.innerHTML = cats.map((c) => `
     <ul class="cat__lista">${ordem.filter((p) => p.categoria === c.id).map((p) => {
       const f = p.fotos[0];
       return `<li><button class="card${p.destaque ? " card--grande" : ""}" type="button" data-prato="${ordem.indexOf(p)}">
-        <span class="card__foto${recorte(f.src) ? " is-recorte" : ""}"><img src="${esc(f.src)}" alt="${esc(f.alt)}" ${n++ < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>
+        <span class="card__foto${recorte(f.src) ? " is-recorte" : ""}"><img src="${esc(f.src)}" alt="${esc(f.alt)}" ${n++ < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">${p.video ? '<span class="card__play">Vídeo</span>' : ""}</span>
         <span class="card__txt">
           <span class="card__nome">${esc(p.nome)}</span>
           ${p.descricao ? `<span class="card__desc">${esc(p.descricao)}</span>` : ""}
@@ -71,8 +75,10 @@ function abrir(i, empurrar = true) {
   const p = ordem[atual];
   const midias = p.fotos.map((f) =>
     `<figure class="${recorte(f.src) ? "is-recorte" : ""}"><img src="${esc(f.src)}" alt="${esc(f.alt)}" decoding="async"></figure>`);
-  // vídeo (opcional): entra depois das fotos quando o prato tiver "video" em mesa-pratos.js
-  if (p.video) midias.push(`<figure><video src="${esc(p.video)}" poster="${esc(p.fotos[0].src)}" controls playsinline preload="none"></video></figure>`);
+  // vídeo (opcional, "video" em mesa-pratos.js): abre primeiro, tocando sem som e em repetição; o botão liga o som.
+  // Com movimento reduzido não toca sozinho: mostra os controles do navegador.
+  if (p.video) midias.unshift(`<figure class="galeria__video"><video src="${esc(p.video.src)}" poster="${esc(p.video.poster || "")}" muted loop playsinline preload="metadata"${suave ? "" : " controls"}></video>${suave ? `<button class="som" type="button" data-som aria-pressed="false" aria-label="Ligar o som">${SOM[0]}</button>` : ""}</figure>`);
+  galeria.classList.toggle("tem-video", !!p.video);
   galeria.innerHTML = midias.join("");
   galeria.scrollLeft = 0;
   pontos.innerHTML = midias.length > 1 ? midias.map((_, k) => `<span${k ? "" : ' class="is-ativo"'}></span>`).join("") : "";
@@ -86,6 +92,8 @@ function abrir(i, empurrar = true) {
     dlg.showModal();
     if (empurrar) history.pushState({ prato: 1 }, "", "#" + p.id);
   } else history.replaceState(history.state, "", "#" + p.id);
+  const v = galeria.querySelector("video");
+  if (v && suave) { v.muted = true; v.play().catch(() => {}); }
 }
 
 lista.addEventListener("click", (e) => {
@@ -96,6 +104,15 @@ dlg.addEventListener("click", (e) => {
   if (e.target === dlg || e.target.closest("[data-fechar]")) dlg.close();
   const passo = e.target.closest("[data-passo]");
   if (passo) abrir(atual + +passo.dataset.passo);
+  const som = e.target.closest("[data-som]");
+  if (som) {
+    const v = som.previousElementSibling;
+    v.muted = !v.muted;
+    v.play().catch(() => {});
+    som.setAttribute("aria-pressed", String(!v.muted));
+    som.setAttribute("aria-label", v.muted ? "Ligar o som" : "Desligar o som");
+    som.innerHTML = SOM[v.muted ? 0 : 1];
+  }
 });
 galeria.addEventListener("scroll", () => {
   const k = Math.round(galeria.scrollLeft / galeria.clientWidth);

@@ -6,7 +6,8 @@
  * - preco: número em reais, ou null (sem preço, mostra o "selo" no lugar).
  * - fotos: uma ou mais. A 1ª é a do card; no detalhe todas aparecem, deslizando para o lado.
  *   Fotos de assets/img/pratos-recorte/ (pratos sem fundo) ganham sozinhas um fundo de linho.
- * - video: caminho de um .mp4 do prato (opcional). Aparece no detalhe, depois das fotos. null enquanto não houver.
+ * - video: { src: ".mp4", poster: "imagem" } do prato (opcional), em assets/img/video/. Abre PRIMEIRO no detalhe,
+ *   tocando sem som (botão liga o som), e o card ganha o selo "Vídeo". null enquanto não houver.
  * - destaque: true = card grande, com a foto na largura toda.
  *
  * Textos e preços: os mesmos do cardápio (fonte/paginas/cardapio.html, stories "Cardápio!" do Instagram, ~jul/2026).
@@ -25,7 +26,8 @@ export const PRATOS = [
   // Para compartilhar
   { id: "mil-folhas-de-atum", categoria: "compartilhar", nome: "Mil-folhas de atum", preco: 88, destaque: true,
     descricao: "Crudo de atum, azeite de laranja, coalhada de ovelha, uvas assadas e bottarga entre camadas crocantes de massa filo.",
-    fotos: [{ src: "assets/img/pratos-recorte/mil-folhas-atum.webp", alt: "Mil-folhas de atum em camadas crocantes, com uvas e ervas frescas" }], video: null },
+    fotos: [{ src: "assets/img/pratos-recorte/mil-folhas-atum.webp", alt: "Mil-folhas de atum em camadas crocantes, com uvas e ervas frescas" }],
+    video: { src: "assets/img/video/mil-folhas-atum.mp4", poster: "assets/img/video/mil-folhas-atum.webp" } },
   { id: "burrata", categoria: "compartilhar", nome: "Burrata", preco: 74,
     descricao: "Com picles doce de tomate, pesto da casa, castanha de baru e focaccia de fermentação natural. Pode acompanhar prosciutto ou escabeche de abobrinha (R$ 20 | R$ 14).",
     fotos: [{ src: "assets/img/pratos/antepasto-presunto.webp", alt: "Burrata coberta com prosciutto, tomates no ramo, pesto da casa e focaccia" }], video: null },
