@@ -28,7 +28,7 @@ export const PRATOS = [
     descricao: "Crudo de atum, azeite de laranja, coalhada de ovelha, uvas assadas e bottarga entre camadas crocantes de massa filo.",
     fotos: [{ src: "assets/img/pratos-recorte/mil-folhas-atum.webp", alt: "Mil-folhas de atum em camadas crocantes, com uvas e ervas frescas" }],
     video: { src: "assets/img/video/mil-folhas-atum.mp4", poster: "assets/img/video/mil-folhas-atum.webp" } },
-  { id: "burrata", categoria: "compartilhar", nome: "Burrata", preco: 74,
+  { id: "burrata", categoria: "compartilhar", nome: "Burrata com presunto, pesto e tomates", preco: 74,
     descricao: "Com picles doce de tomate, pesto da casa, castanha de baru e focaccia de fermentação natural. Pode acompanhar prosciutto ou escabeche de abobrinha (R$ 20 | R$ 14).",
     fotos: [{ src: "assets/img/pratos/antepasto-presunto.webp", alt: "Burrata coberta com prosciutto, tomates no ramo, pesto da casa e focaccia" }], video: null },
 
