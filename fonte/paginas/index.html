@@ -109,6 +109,9 @@ ativo: home
          conferidos em 23/11/2026); blocos "Da casa" = conteúdo institucional da Elea (textos do site), identificado como tal.
          As páginas têm tamanho fixo (500×660, escalado por --escala): texto a mais é cortado no pé da página. -->
     <div class="gazetas" data-gazetas>
+      <!-- setas nas laterais (só no celular): a única forma de trocar de jornal pelo toque; arrastar fica livre para mover a página com zoom -->
+      <button class="gazetas__lado gazetas__lado--esq" type="button" data-passo="-1" aria-label="Jornal anterior">{{icone:seta-esquerda}}</button>
+      <button class="gazetas__lado gazetas__lado--dir" type="button" data-passo="1" aria-label="Próximo jornal">{{icone:seta-direita}}</button>
       <article class="gazeta gazeta--premio" data-pos="0" aria-labelledby="gz-premio">
         <div class="gazeta__corpo">
           <div class="gazeta__pag gazeta__pag--esq">

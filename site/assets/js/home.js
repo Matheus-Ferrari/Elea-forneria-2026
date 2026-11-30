@@ -245,11 +245,14 @@ if (mesa) {
   // clique num jornal lateral: vem para o centro (sem seguir o link de dentro dele)
   let deslizou = false;
   mesa.addEventListener("click", (e) => {
+    const seta = e.target.closest("[data-passo]"); // setas das laterais (celular)
+    if (seta) { escolher(ordem[seta.dataset.passo === "1" ? 1 : 2]); return; }
     if (deslizou) { deslizou = false; e.preventDefault(); return; }
     const j = e.target.closest(".gazeta");
     if (j && j.dataset.pos !== "0") { e.preventDefault(); escolher(j); }
   });
-  // deslizar para o lado (toque): para a esquerda traz o da direita; para a direita, o da esquerda
+  // arrastar com o MOUSE troca de jornal (para a esquerda traz o da direita). No toque, não: o dedo fica livre para
+  // mover a página com zoom (pinça) e a troca é pelas setas das laterais, pelas abas ou tocando num jornal lateral.
   let inicio = null;
   // dois dedos (pinça para dar zoom) não contam como deslizar
   mesa.addEventListener("pointerdown", (e) => { inicio = e.isPrimary ? { x: e.clientX, y: e.clientY } : null; deslizou = false; });
@@ -265,7 +268,7 @@ if (mesa) {
       if (j && j.dataset.pos !== "0") { deslizou = true; escolher(j); }
       return;
     }
-    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+    if (e.pointerType !== "mouse" || Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
     deslizou = true;
     escolher(ordem[dx < 0 ? 1 : 2]);
   });

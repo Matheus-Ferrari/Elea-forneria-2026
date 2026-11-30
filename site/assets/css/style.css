@@ -645,7 +645,7 @@ p { margin: 0 0 1em; }
 .gazetas {
   --escala: .35; --afasta: 70%; --giro: 14deg; --lado: .7;
   position: relative; display: grid; place-items: center; height: calc(660px * var(--escala) + 56px);
-  margin-top: clamp(4px, 1vw, 14px); perspective: 1700px; touch-action: pan-y pinch-zoom; /* pinch-zoom: dá para ampliar os jornais com dois dedos */
+  margin-top: clamp(4px, 1vw, 14px); perspective: 1700px; touch-action: manipulation; /* zoom com dois dedos e arrastar livre com zoom (troca de jornal: setas) */
 }
 @media (min-width: 701px) { .gazetas { --escala: .56; --afasta: 61%; --giro: 10deg; --lado: .6; height: calc(660px * var(--escala) + 90px); } }
 @media (min-width: 1100px) { .gazetas { --escala: .82; } }
@@ -661,6 +661,16 @@ p { margin: 0 0 1em; }
 .gazeta[data-pos="1"] { transform: translateX(var(--afasta)) translateY(5%) rotateY(calc(var(--giro) * -1)) rotateZ(5deg) scale(var(--lado)); }
 .gazeta[data-pos="2"] { transform: translateX(calc(var(--afasta) * -1)) translateY(-3%) rotateY(var(--giro)) rotateZ(-6deg) scale(var(--lado)); }
 .gazeta.is-contornando { z-index: 1; }
+/* setas nas laterais da mesa: só no celular (no computador: abas com setas embaixo, clique e arrastar com o mouse) */
+.gazetas__lado { display: none; }
+@media (max-width: 700px) {
+  .gazetas__lado { position: absolute; top: 50%; z-index: 10; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-top: -22px;
+    border: 1px solid rgba(74, 52, 35, .18); border-radius: 50%; background: rgba(251, 247, 240, .94); color: var(--madeira-escura);
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .55); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .gazetas__lado svg { width: 20px; height: 20px; }
+  .gazetas__lado--esq { left: 4px; }
+  .gazetas__lado--dir { right: 4px; }
+}
 /* sombra na mesa (degradê, sem filtro): cresce e se afasta quando o jornal se ergue */
 .gazeta::before {
   content: ""; position: absolute; inset: 4% -2% -7%; pointer-events: none;
@@ -811,7 +821,7 @@ p { margin: 0 0 1em; }
   .leitura .gazeta__grade > .gazeta__texto { border-left: 0; padding-left: 0; }
   .leitura .gazeta__texto--2col { columns: 1; }
   .leitura .gazeta__materia-corpo, .leitura .gazeta__materia-corpo--inverso { grid-template-columns: 1fr; }
-  .gazetas__nav .gazetas__seta { display: none; } /* no celular: abas, deslizar e Ampliar */
+  .gazetas__nav .gazetas__seta { display: none; } /* no celular: setas nas laterais da mesa, abas e Ampliar */
   .gazetas__aba, .gazetas__ler { padding-inline: 13px; font-size: .86rem; }
 }
 /* celular: páginas planas (sem o "V"), uma camada só por jornal */
