@@ -12,6 +12,7 @@
  *   ativo: encomendas          (link do menu marcado)
  *   scripts: loja              (arquivos de /assets/js, carregados como módulo)
  *   noindex: sim               (opcional)
+ *   layout: solo              (opcional: sem cabeçalho/rodapé do site; a página traz o próprio <head>. Ex.: elea-a-mesa)
  *   ---
  * Atalhos no HTML: {{icone:nome}} {{icone:nome:classes}} {{logo:creme|caramelo:tamanho}}
  *                  {{whatsapp:mensagem}} {{ano}}
@@ -120,7 +121,7 @@ function montar(arquivo) {
     flutuante: meta.noindex === "sim" ? "" : `<a class="whats-flutuante" href="{{whatsapp:Olá, Elea! Vim pelo site.}}" target="_blank" rel="noopener" aria-label="Falar com a Elea no WhatsApp"><span class="whats-flutuante__logo">${WHATS_LOGO}</span><span class="whats-flutuante__texto">WhatsApp</span></a>`,
   };
   const preencher = (t) => t.replace(/\{\{(\w+)\}\}/g, (todo, k) => (k in vars ? vars[k] : todo));
-  const html = ["cabecalho", null, "rodape"]
+  const html = (meta.layout === "solo" ? [null] : ["cabecalho", null, "rodape"])
     .map((p) => preencher(p ? readFileSync(join(FONTE, "partes", p + ".html"), "utf8") : corpo))
     .join("");
   const destino = join(SAIDA, caminho);

@@ -1,0 +1,81 @@
+---
+titulo: Elea à Mesa · Cardápio visual · Elea Forneria
+descricao: Cardápio visual da Elea Forneria para quem está à mesa: pratos com foto, descrição e preço.
+layout: solo
+imagem: /assets/img/pratos-recorte/caramelle.webp
+---
+<!doctype html>
+<!-- ELEA À MESA: cardápio visual do QR Code das mesas. Página própria (layout: solo), sem o cabeçalho/rodapé do site.
+     Pratos, categorias, preços e fotos: site/assets/js/mesa-pratos.js. Comportamento: site/assets/js/mesa.js. Estilo: site/assets/css/mesa.css.
+     QR Code e display de mesa: ferramentas/gerar_qr_mesa.py (saída em materiais/qr-mesa/). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descricao}}">
+{{robots}}
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descricao}}">
+<meta property="og:image" content="{{imagem}}">
+<meta name="theme-color" content="#7A5A3A">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="/assets/css/mesa.css">
+<script type="module" src="/assets/js/mesa.js"></script>
+</head>
+<body data-whats="{{whatsapp:}}">
+<div class="mesa">
+  <header class="topo">
+    <a class="topo__logo" href="/" aria-label="Elea Forneria: ir para o site">{{logo:creme:56}}</a>
+    <div>
+      <h1 class="topo__titulo">Elea <em>à Mesa</em></h1>
+      <p class="topo__frase">Descubra nossos sabores</p>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="Categorias do cardápio">
+    <div class="chips__trilho" data-mesa-chips></div>
+  </nav>
+
+  <main id="conteudo">
+    <p class="intro">Uma seleção dos nossos pratos, com fotos. Toque em um prato para ver os detalhes.</p>
+    <div data-mesa-lista>
+      <noscript><p class="intro">Para ver os pratos, ative o JavaScript ou abra o <a href="/cardapio.html">cardápio completo</a>.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="pe">
+    <p class="pe__titulo">Quer ver tudo?</p>
+    <p>Sobremesas, vinhos e os demais pratos estão no cardápio completo. A nossa equipe também ajuda na escolha.</p>
+    <div class="pe__acoes">
+      <a class="botao" href="/cardapio.html">Ver cardápio completo {{icone:seta-direita}}</a>
+      <a class="botao botao--linha" href="{{whatsapp:Olá, Elea! Tenho uma dúvida sobre o cardápio.}}" target="_blank" rel="noopener">{{icone:conversa}} Pedir informações</a>
+    </div>
+    <p class="pe__assina">{{logo:creme:44}}<span>Cucina, vino e buoni incontri.</span></p>
+    <p class="pe__nota">Preços em reais. Fotos ilustrativas dos pratos da casa.</p>
+  </footer>
+</div>
+
+<dialog class="detalhe" data-detalhe aria-labelledby="detalhe-nome">
+  <button class="detalhe__fechar" type="button" data-fechar aria-label="Fechar">{{icone:fechar}}</button>
+  <!-- Galeria: todas as fotos do prato (e o vídeo, se houver) deslizando; pontinhos aparecem com 2+ itens -->
+  <div class="galeria" data-galeria></div>
+  <div class="galeria__pontos" data-pontos aria-hidden="true"></div>
+  <div class="detalhe__txt">
+    <p class="detalhe__cat" data-cat></p>
+    <h2 class="detalhe__nome" id="detalhe-nome" data-nome></h2>
+    <p class="detalhe__preco" data-preco></p>
+    <p class="detalhe__desc" data-desc></p>
+    <div class="detalhe__nav">
+      <button class="botao botao--claro" type="button" data-passo="-1">{{icone:seta-esquerda}} Anterior</button>
+      <button class="botao botao--claro" type="button" data-passo="1">Próximo {{icone:seta-direita}}</button>
+    </div>
+    <a class="detalhe__duvida" data-duvida target="_blank" rel="noopener">{{icone:conversa}} Dúvidas sobre este prato? Fale com a Elea</a>
+  </div>
+</dialog>
+</body>
+</html>
