@@ -645,7 +645,7 @@ p { margin: 0 0 1em; }
 .gazetas {
   --escala: .35; --afasta: 70%; --giro: 14deg; --lado: .7;
   position: relative; display: grid; place-items: center; height: calc(660px * var(--escala) + 56px);
-  margin-top: clamp(4px, 1vw, 14px); perspective: 1700px; touch-action: pan-y;
+  margin-top: clamp(4px, 1vw, 14px); perspective: 1700px; touch-action: pan-y pinch-zoom; /* pinch-zoom: dá para ampliar os jornais com dois dedos */
 }
 @media (min-width: 701px) { .gazetas { --escala: .56; --afasta: 61%; --giro: 10deg; --lado: .6; height: calc(660px * var(--escala) + 90px); } }
 @media (min-width: 1100px) { .gazetas { --escala: .82; } }

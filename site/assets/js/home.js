@@ -251,7 +251,8 @@ if (mesa) {
   });
   // deslizar para o lado (toque): para a esquerda traz o da direita; para a direita, o da esquerda
   let inicio = null;
-  mesa.addEventListener("pointerdown", (e) => { inicio = { x: e.clientX, y: e.clientY }; deslizou = false; });
+  // dois dedos (pinça para dar zoom) não contam como deslizar
+  mesa.addEventListener("pointerdown", (e) => { inicio = e.isPrimary ? { x: e.clientX, y: e.clientY } : null; deslizou = false; });
   mesa.addEventListener("pointercancel", () => (inicio = null));
   mesa.addEventListener("pointerup", (e) => {
     if (!inicio) return;
