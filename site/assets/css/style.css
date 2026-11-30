@@ -664,12 +664,13 @@ p { margin: 0 0 1em; }
 /* setas nas laterais da mesa: só no celular (no computador: abas com setas embaixo, clique e arrastar com o mouse) */
 .gazetas__lado { display: none; }
 @media (max-width: 700px) {
-  .gazetas__lado { position: absolute; top: 50%; z-index: 10; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-top: -22px;
-    border: 1px solid rgba(74, 52, 35, .18); border-radius: 50%; background: rgba(251, 247, 240, .94); color: var(--madeira-escura);
-    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .55); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .gazetas__lado svg { width: 20px; height: 20px; }
-  .gazetas__lado--esq { left: 4px; }
-  .gazetas__lado--dir { right: 4px; }
+  /* só a seta (sem fundo), encostada na borda da tela, para não cobrir o jornal; a sombra a destaca sobre o papel */
+  .gazetas__lado { position: absolute; top: 50%; z-index: 10; display: grid; place-items: center; width: 34px; height: 72px; padding: 0; margin-top: -36px;
+    border: 0; background: none; color: var(--creme); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .9)) drop-shadow(0 0 6px rgba(0, 0, 0, .6)); }
+  .gazetas__lado svg { width: 30px; height: 30px; stroke-width: 2.6; }
+  .gazetas__lado--esq { left: 0; }
+  .gazetas__lado--dir { right: 0; }
 }
 /* sombra na mesa (degradê, sem filtro): cresce e se afasta quando o jornal se ergue */
 .gazeta::before {
