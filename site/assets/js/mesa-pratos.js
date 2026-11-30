@@ -30,7 +30,7 @@ export const PRATOS = [
     video: { src: "assets/img/video/mil-folhas-atum.mp4", poster: "assets/img/video/mil-folhas-atum.webp" } },
   { id: "burrata", categoria: "compartilhar", nome: "Burrata com presunto, pesto e tomates", preco: 74,
     descricao: "Com picles doce de tomate, pesto da casa, castanha de baru e focaccia de fermentação natural. Pode acompanhar prosciutto ou escabeche de abobrinha (R$ 20 | R$ 14).",
-    fotos: [{ src: "assets/img/pratos/antepasto-presunto.webp", alt: "Burrata coberta com prosciutto, tomates no ramo, pesto da casa e focaccia" }], video: null },
+    fotos: [{ src: "assets/img/pratos/burrata-presunto.webp", alt: "Burrata com prosciutto em rosa, tomates no ramo, pesto da casa e focaccia tostada" }], video: null },
 
   // Principais
   { id: "caramelle", categoria: "principais", nome: "Caramelle", preco: 89, destaque: true,

@@ -1025,13 +1025,17 @@ p { margin: 0 0 1em; }
 .horarios { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .horarios td { padding: 3px 0; vertical-align: top; }
 .horarios td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-/* Local e horários sobre a fachada à noite (mais escuro do lado do texto, como na apresentação) */
-.secao--noite { color: var(--creme); background: linear-gradient(90deg, rgba(26, 18, 12, .9) 0%, rgba(26, 18, 12, .74) 50%, rgba(26, 18, 12, .5) 100%), var(--madeira-escura) url("../img/hero/fachada-noite.webp") center 28% / cover; }
+/* Local e horários sobre o jantar no terraço: texto à esquerda, na parte escura da foto; o restaurante aparece à direita */
+.secao--noite { color: var(--creme); display: flex; align-items: center; min-height: clamp(560px, 50vw, 860px);
+  background: linear-gradient(90deg, rgba(10, 7, 5, .88) 0%, rgba(10, 7, 5, .6) 28%, rgba(10, 7, 5, 0) 55%), #0a0705 url("../img/ambiente/jantar-terraco.webp") right center / cover; }
+.secao--noite .visite { grid-template-columns: minmax(0, 470px); max-width: 1320px; width: 100%; padding-inline: clamp(20px, 5vw, 72px); }
 .secao--noite h2 { color: var(--creme); }
 .secao--noite .info-bloco { border-color: rgba(234, 223, 207, .2); }
 .secao--noite .info-bloco h3 { color: var(--bege); }
 .secao--noite .info-bloco svg { color: var(--salvia); }
-@media (max-width: 820px) { .secao--noite { background-image: linear-gradient(rgba(26, 18, 12, .82), rgba(26, 18, 12, .82)), url("../img/hero/fachada-noite.webp"); } }
+@media (max-width: 820px) {
+  .secao--noite { min-height: 0; background-image: linear-gradient(rgba(10, 7, 5, .74), rgba(10, 7, 5, .74)), url("../img/ambiente/jantar-terraco.webp"); background-position: 72% center; }
+}
 .visite__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 /* foto no tamanho natural dela (960×1200): até 400px de largura, sem ampliar */
 .visite__foto img { border-radius: var(--raio); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; box-shadow: var(--sombra); }
