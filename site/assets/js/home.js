@@ -699,6 +699,9 @@ if (casa) {
     }
   }
 
+  // seta do celular: próxima foto (igual a tocar na fatia da direita) e a barra de tempo recomeça
+  casa.querySelector("[data-casa-seta]")?.addEventListener("click", () => { avancarCel(); correr(); });
+
   // clique: foto ampliada inteira (mesma caixa de luz das galerias), com setas por todas as fotos do ambiente
   if (typeof HTMLDialogElement === "function") {
     const svg = (d) => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;

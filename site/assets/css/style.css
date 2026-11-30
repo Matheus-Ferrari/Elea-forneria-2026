@@ -888,6 +888,7 @@ p { margin: 0 0 1em; }
 .casa__texto p:last-child { margin: 0; font-size: 1.05rem; color: rgba(245, 239, 230, .9); }
 .casa__ritmo { position: absolute; z-index: 2; right: max(24px, calc((100% - var(--container)) / 2)); bottom: clamp(30px, 5vw, 64px); display: flex; align-items: center; gap: 14px; }
 .casa__ritmo[hidden] { display: none; }
+.casa__seta { display: none; } /* só no celular (abaixo) */
 .casa__barra { width: 92px; height: 2px; border-radius: 2px; overflow: hidden; background: rgba(245, 239, 230, .28); }
 .casa__barra i { display: block; height: 100%; background: var(--creme); transform-origin: left; transform: scaleX(0); }
 .casa__barra i.is-correndo { animation: casa-tempo 10s linear forwards; }
@@ -917,6 +918,10 @@ p { margin: 0 0 1em; }
   .casa__ritmo { top: 16px; right: 16px; bottom: auto; }
   .casa__barra { width: 56px; }
   .casa__pausa { width: 36px; height: 36px; }
+  .casa__seta { position: absolute; z-index: 3; right: 10px; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0;
+    border: 1px solid rgba(74, 52, 35, .18); border-radius: 50%; background: rgba(251, 247, 240, .94); color: var(--madeira-escura);
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .55); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .casa__seta svg { width: 20px; height: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .casa__recorte, .casa__camada, .casa__camada img { transition: none; }
