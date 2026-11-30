@@ -80,7 +80,6 @@ function abrir(i, empurrar = true) {
   if (p.video) midias.unshift(`<figure class="galeria__video"><video src="${esc(p.video.src)}" poster="${esc(p.video.poster || "")}" muted loop playsinline preload="metadata"${suave ? "" : " controls"}></video>${suave ? `<button class="som" type="button" data-som aria-pressed="false" aria-label="Ligar o som">${SOM[0]}</button>` : ""}</figure>`);
   galeria.classList.toggle("tem-video", !!p.video);
   galeria.innerHTML = midias.join("");
-  galeria.scrollLeft = 0;
   pontos.innerHTML = midias.length > 1 ? midias.map((_, k) => `<span${k ? "" : ' class="is-ativo"'}></span>`).join("") : "";
   $("[data-cat]", dlg).textContent = nomeCat[p.categoria];
   $("[data-nome]", dlg).textContent = p.nome;
@@ -92,6 +91,7 @@ function abrir(i, empurrar = true) {
     dlg.showModal();
     if (empurrar) history.pushState({ prato: 1 }, "", "#" + p.id);
   } else history.replaceState(history.state, "", "#" + p.id);
+  galeria.scrollLeft = 0; // depois de abrir: com a janela fechada o navegador ignora e reabria na última foto vista
   const v = galeria.querySelector("video");
   if (v && suave) { v.muted = true; v.play().catch(() => {}); }
 }
